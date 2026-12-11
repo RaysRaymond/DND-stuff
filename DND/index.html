@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entry № 13 — Nihira Vane</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="day">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ds-lock" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="2.2" d="M11 14 C10.6 9.5 12 6.4 16 6.2 C20 6 21.6 9.2 21.2 14"/>
+      <path stroke-width="1" opacity=".65" d="M12.4 13.8 C12.2 10 13.4 7.6 16 7.5 C18.8 7.4 20 10 19.8 13.6"/>
+      <path stroke-width="2.2" fill="currentColor" fill-opacity=".08"
+        d="M8.6 14.4 C13 13.9 19 14.2 23.6 14.1 C24 18 24.3 22 24.2 26.3 C19 26.8 13 26.5 8.2 26.6 C8.1 22 8.3 18 8.6 14.4 Z"/>
+      <path stroke-width=".9" opacity=".5" d="M9.6 15.4 C14 15 19 15.2 22.8 15.1 M9.4 25.4 C14 25.8 19 25.6 23.2 25.4"/>
+      <path stroke-width=".8" opacity=".35" d="M10.4 16.4 L10.8 24.8 M12.4 16 L12.7 25 M21.6 16.2 L21.9 24.6"/>
+    </g>
+    <circle cx="16" cy="19.6" r="2.1" fill="currentColor"/>
+    <path fill="currentColor" d="M15.2 21 L14.6 24.2 L17.4 24.1 L16.8 21 Z"/>
+  </symbol>
+</svg>
+
+<header class="doc-head">
+  <span>Registry of the Touched · Entry № 13</span>
+  <span>Office of the Fountain · Bureau of Rejections</span>
+</header>
+
+<div class="wrap">
+
+  <aside class="desk" aria-label="Amendments desk">
+    <h2 class="desk-title">Amendments desk</h2>
+
+    <div class="levelbox">
+      <button id="lvlDown" class="step" aria-label="Lower level">−</button>
+      <div class="lvlread"><span class="mono" id="lvlNum">1</span><span class="lvlcap">level</span></div>
+      <button id="lvlUp" class="step" aria-label="Raise level">+</button>
+    </div>
+    <input type="range" id="lvlRange" min="1" max="20" value="1" step="1" aria-label="Character level">
+
+    <label class="fld"><span>jump to grant</span>
+      <select id="lvlJump">
+        <option value="">milestone…</option>
+        <option value="1">1 — first filing</option>
+        <option value="3">3 — the voice</option>
+        <option value="5">5 — miasma</option>
+        <option value="7">7 — exile</option>
+        <option value="9">9 — static</option>
+        <option value="11">11 — arcanum</option>
+        <option value="13">13 — death</option>
+        <option value="15">15 — darkness</option>
+        <option value="17">17 — scream</option>
+        <option value="20">20 — master</option>
+      </select>
+    </label>
+
+    <label class="fld"><span>ledger ink</span>
+      <select id="theme">
+        <option value="day">Day ledger</option>
+        <option value="night">Night archive</option>
+      </select>
+    </label>
+
+    <label class="fld"><span>order of arts</span>
+      <select id="sort">
+        <option value="level">by grant level</option>
+        <option value="name">by name</option>
+        <option value="kind">by kind</option>
+      </select>
+    </label>
+
+    <label class="fld"><span>search the codex</span>
+      <input type="search" id="search" placeholder="name, effect, word…" autocomplete="off">
+    </label>
+
+    <div class="meters" aria-label="Filing budgets">
+      <div class="meter">
+        <span class="mlabel mono">arts on file</span>
+        <span class="mnum mono" id="mSpellNum">2 / 2</span>
+        <span class="mbar"><span id="mSpellFill"></span></span>
+      </div>
+      <div class="meter">
+        <span class="mlabel mono">cantrips on file</span>
+        <span class="mnum mono" id="mCanNum">2 / 2</span>
+        <span class="mbar"><span id="mCanFill"></span></span>
+      </div>
+    </div>
+    <p class="readline mono" id="readLine"></p>
+    <div class="deskfoot">
+      <button id="auto" class="act">Auto-file</button>
+      <button id="strike" class="act">Strike all</button>
+      <button id="undo" class="act" disabled>Undo</button>
+    </div>
+
+    <label class="chk"><input type="checkbox" id="notes" checked><span>clerk's notes</span></label>
+    <label class="chk"><input type="checkbox" id="hex"><span>hex maintained (concentration)</span></label>
+
+    <div class="rollbox">
+      <label class="fld"><span>target armour class</span><input type="number" id="ac" value="13" min="1" max="30"></label>
+      <button id="rollAtk" class="act">Roll to hit</button>
+      <button id="rollStealth" class="act">Roll to sneak</button>
+      <button id="rollNotice" class="act">Roll to notice</button>
+      <p class="rollout mono" id="rollOut" role="status">No rolls filed.</p>
+    </div>
+
+    <div class="deskfoot">
+      <button id="manualBtn" class="act">Field manual</button>
+      <button id="reset" class="act">Reset entry</button>
+      <button id="copy" class="act">Copy entry</button>
+      <button id="print" class="act">File a copy</button>
+    </div>
+
+    <p class="log mono" id="log" role="status">Entry opened at level 1.</p>
+  </aside>
+
+  <main class="sheet">
+    <section class="ident">
+      <!-- EDIT NAME HERE -->
+      <h1>Nihira Vane</h1>
+      <p class="epithet">called <em>the Unwritten</em> — voidtouched; warlock of the Quiet Below; elf-featured, fountain-rejected.</p>
+      <div class="stamp">Rejected<br>by the<br>Fountain</div>
+      <dl class="facts">
+        <dt>species</dt><dd>Tiefling (chthonic bloodline), recorded as voidtouched</dd>
+        <dt>class</dt><dd id="classLine">Warlock, level 1 — patron: the Void itself (Great Old One)</dd>
+        <dt>vitality</dt><dd id="hpLine">9 hit points · armour class 12</dd>
+        <dt>proficiency</dt><dd id="pbLine">+2</dd>
+        <dt>spell attack</dt><dd id="atkLine">d20 + 5</dd>
+        <dt>save difficulty</dt><dd id="dcLine">13</dd>
+        <dt>slots</dt><dd id="slotLine">1 × level-1 slot, short rest</dd>
+        <dt>concentration</dt><dd id="concLine">none</dd>
+        <dt>standing</dt><dd>Advised to remain behind colleagues</dd>
+      </dl>
+      <aside class="note helper">
+        “She does not cast. She opens, and things fall in.”
+        <cite>clerk's marginalia, undated</cite>
+      </aside>
+    </section>
+
+    <h2>Ability scores</h2>
+    <table id="abilities"></table>
+
+    <h2>Condition of the touched</h2>
+    <table id="condition"></table>
+
+    <h2>Arts on file</h2>
+    <section class="arts">
+      <p class="budgetline mono" id="budgetLine"></p>
+      <p class="legend mono">
+        <span class="sw filed"></span>filed
+        <span class="sw open"></span>available — stamp to file
+        <span class="sw veil"></span><svg class="lock tiny" aria-hidden="true"><use href="#ds-lock"></use></svg>veiled until granted
+        · click any entry to read it
+      </p>
+      <ol id="arts"></ol>
+      <p class="later helper" id="later"></p>
+    </section>
+
+    <h2>Invocations granted</h2>
+    <table id="invocations"></table>
+
+    <h2>Amendments of record</h2>
+    <table id="features"></table>
+
+    <section class="helper">
+      <h2>How subject's rolls are made</h2>
+      <table id="rolls"></table>
+    </section>
+
+    <section class="manual" id="manual">
+      <h2>Field manual — how this game is worked</h2>
+      <h3>The whole loop</h3>
+      <p>You say what you want to do. The DM tells you what to roll. You roll a twenty-sided die (d20), add a number, and compare it to a target number. Meet or beat it and it happens. Everything below is detail on that one loop.</p>
+      <h3>The three kinds of d20 roll</h3>
+      <p><b>Attack roll</b> — trying to hit something: d20 + your bonus vs the target's armour class (AC). <b>Ability check</b> — trying to do something (sneak, climb, lie): d20 + the relevant ability vs a difficulty (DC) the DM sets. <b>Saving throw</b> — something bad happens to you and you roll to resist it.</p>
+      <h3>Modifiers &amp; proficiency</h3>
+      <p>Each ability score gives a modifier: 10 gives +0, 14 gives +2, 16 gives +3, 20 gives +5. If you are trained (proficient) in a skill or weapon you add your proficiency bonus, which grows with level (+2 at level 1, +6 at 17). Your spell attack is proficiency + Charisma; your spell save DC is 8 + those same two.</p>
+      <h3>Advantage &amp; disadvantage</h3>
+      <p>Roll two d20s and take the higher (advantage) or the lower (disadvantage). Hiding from an unaware guard, or attacking a blinded foe, usually grants advantage. They cancel each other out one-for-one.</p>
+      <h3>Armour class &amp; difficulty</h3>
+      <p>AC is how hard you are to hit (10 + armour + Dexterity). DC is how hard a task or spell is to resist. Your spells ask enemies to beat your DC; their weapons ask to beat your AC.</p>
+      <h3>Hit points &amp; rests</h3>
+      <p>HP is your health. At 0 you fall unconscious and make death saves. A <b>short rest</b> is an hour's breather (warlock slots return); a <b>long rest</b> is a night's sleep (HP and most resources return). Temporary hit points soak damage first and never stack — take the bigger pool.</p>
+      <h3>Cantrips &amp; spell slots</h3>
+      <p>Cantrips are free forever and grow stronger with level. Bigger spells cost a spell slot, a limited charge; warlock slots are few but all return on a short rest and are always your highest level. You may only file a limited number of spells at once — the bureau's budget above.</p>
+      <h3>Concentration</h3>
+      <p>Many ongoing spells require concentration: you keep only one at a time. Casting a second drops the first. Taking damage forces a Constitution save (DC 10 or half the damage, whichever is higher) or you lose it.</p>
+      <h3>Critical strikes</h3>
+      <p>A natural 20 on an attack always hits and doubles all damage dice. A natural 1 always misses. This is the D&D version of the Voidtouched critical affinity — already stronger than +20%.</p>
+      <h3>Your turn</h3>
+      <p>Each turn you get movement, one <b>action</b> (attack, cast, dash, hide…), one <b>bonus action</b> if something grants it (Hex, Misty step), and one <b>reaction</b> per round outside your turn (Counterspell, opportunity attack).</p>
+      <h3>Conditions you inflict</h3>
+      <p><b>Frightened</b>: disadvantage while it sees you, cannot approach. <b>Charmed</b>: cannot attack you, you talk easier. <b>Paralysed</b>: cannot move or act; melee hits are auto-crits. <b>Restrained / blinded</b>: speed 0 or cannot see; attacks against them gain advantage, theirs suffer disadvantage. <b>Invisible</b>: unseen; you attack with advantage, they guess your square.</p>
+      <h3>Reading this ledger</h3>
+      <p>Veiled rows (white wash, padlock) are granted only at higher levels. Available rows can be filed (stamp) up to your budget; filed rows are what you actually know. Bloodline and arcanum gifts are free and exempt. Click any entry — veiled included — to read exactly what it will do and how to roll it.</p>
+    </section>
+
+    <footer>
+      Filed in triplicate: one copy to subject, one burned, one missing. Appeals to the Fountain are not processed.
+    </footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Entry reading">
+  <div id="drawerBody"></div>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
